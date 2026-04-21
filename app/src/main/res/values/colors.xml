@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ─── Brand Colors ─────────────────────────────────────────────── -->
+    <color name="orange_primary">#FF6B35</color>   <!-- FoodDash brand orange -->
+    <color name="orange_dark">#E55A24</color>
+    <color name="orange_light">#FFE0D3</color>
+
+    <!-- ─── Background ───────────────────────────────────────────────── -->
+    <color name="background">#F7F8FA</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- ─── Text Colors ───────────────────────────────────────────────── -->
+    <color name="text_primary">#1A1A2E</color>
+    <color name="text_secondary">#6B7280</color>
+
+    <!-- ─── UI Elements ────────────────────────────────────────────────── -->
+    <color name="divider">#E5E7EB</color>
+    <color name="green_veg">#16A34A</color>       <!-- Veg indicator / free delivery -->
+    <color name="red_non_veg">#DC2626</color>     <!-- Non-veg indicator -->
+    <color name="shimmer_base">#E8EAED</color>
+    <color name="map_placeholder_bg">#E8F4FD</color>
+
+    <!-- ─── Stepper Colors ─────────────────────────────────────────────── -->
+    <color name="step_active">#FF6B35</color>
+    <color name="step_inactive">#D1D5DB</color>
+</resources>

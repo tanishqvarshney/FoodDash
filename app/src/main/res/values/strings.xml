@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FoodDash</string>
+    <string name="home">Home</string>
+    <string name="cart">Cart</string>
+    <string name="orders">Orders</string>
+    <string name="track_order">Track Order</string>
+    <string name="add_to_cart">ADD +</string>
+    <string name="place_order">Place Order →</string>
+    <string name="retry">Retry</string>
+    <string name="empty_cart">Your cart is empty</string>
+    <string name="empty_cart_subtitle">Add items from a restaurant to get started</string>
+    <string name="search_hint">Search restaurants or cuisine...</string>
+    <string name="all_restaurants">All Restaurants</string>
+    <string name="order_summary">Order Summary</string>
+    <string name="item_total">Item Total</string>
+    <string name="delivery_fee">Delivery Fee</string>
+    <string name="grand_total">Grand Total</string>
+    <string name="order_delivered">Order Delivered!</string>
+    <string name="enjoy_meal">Enjoy your meal! 😋</string>
+</resources>

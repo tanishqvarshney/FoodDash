@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Splash screen logo — a simple food delivery icon in white on the orange background.
+    This is shown centered during the splash animation.
+    Replace with a proper adaptive icon in production.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Plate/dish shape -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,20 C35.2,20 20,35.2 20,54 C20,72.8 35.2,88 54,88 C72.8,88 88,72.8 88,54 C88,35.2 72.8,20 54,20 Z" />
+
+    <!-- Fork/utensil symbol inside -->
+    <path
+        android:fillColor="#FF6B35"
+        android:pathData="M46,35 L46,55 C46,58.3 48.7,61 52,61 L52,73 L56,73 L56,61 C59.3,61 62,58.3 62,55 L62,35 L58,35 L58,50 L56,50 L56,35 L52,35 L52,50 L50,50 L50,35 Z" />
+
+</vector>

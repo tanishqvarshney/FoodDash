@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- ─── Home Screen ─────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.fooddash.presentation.home.HomeFragment"
+        android:label="FoodDash"
+        tools:layout="@layout/fragment_home">
+
+        <!-- Navigate to Restaurant Detail with SafeArgs -->
+        <action
+            android:id="@+id/action_homeFragment_to_restaurantDetailFragment"
+            app:destination="@id/restaurantDetailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- ─── Restaurant Detail Screen ────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/restaurantDetailFragment"
+        android:name="com.fooddash.presentation.detail.RestaurantDetailFragment"
+        android:label="{restaurantName}"
+        tools:layout="@layout/fragment_restaurant_detail">
+
+        <!-- SafeArgs arguments: type-safe navigation parameters -->
+        <argument
+            android:name="restaurantId"
+            app:argType="string" />
+        <argument
+            android:name="restaurantName"
+            app:argType="string" />
+    </fragment>
+
+    <!-- ─── Cart Screen ──────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.fooddash.presentation.cart.CartFragment"
+        android:label="My Cart"
+        tools:layout="@layout/fragment_cart">
+
+        <!-- Navigate to Tracking after placing order -->
+        <action
+            android:id="@+id/action_cartFragment_to_trackingFragment"
+            app:destination="@id/trackingFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <!-- ─── Order Tracking Screen ────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/trackingFragment"
+        android:name="com.fooddash.presentation.tracking.TrackingFragment"
+        android:label="Track Order"
+        tools:layout="@layout/fragment_tracking" />
+
+    <!-- ─── Order History Screen ─────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/orderHistoryFragment"
+        android:name="com.fooddash.presentation.history.OrderHistoryFragment"
+        android:label="Orders"
+        tools:layout="@layout/fragment_order_history" />
+
+</navigation>

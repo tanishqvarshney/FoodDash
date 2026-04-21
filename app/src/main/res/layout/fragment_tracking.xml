@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- 🗺️ Map Placeholder (mock delivery illustration) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@color/map_placeholder_bg">
+
+                <TextView
+                    android:id="@+id/tvMapPlaceholder"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🛵 Tracking your order..."
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/tvEta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="30 min away"
+                    android:textColor="@color/orange_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Current Status Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvCurrentStatusLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Order Placed"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/orange_primary" />
+
+                <TextView
+                    android:id="@+id/tvCurrentStatusDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="We've received your order!"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ─── ORDER STATUS STEPPER ───────────────────────────────────── -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Order Progress"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Step 1: Order Placed -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="4dp">
+                    <View android:id="@+id/viewStep1" android:layout_width="28dp" android:layout_height="28dp"
+                        android:background="@drawable/bg_step_active" android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvStep1" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="1" android:textColor="@color/white"
+                        android:textStyle="bold" android:visibility="gone"/>
+                    <TextView android:id="@+id/tvStep1Label" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="✓ Placed"
+                        android:textColor="@color/orange_primary" android:textSize="14sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <!-- Connector line 1→2 -->
+                <View android:layout_width="2dp" android:layout_height="24dp"
+                    android:layout_marginStart="13dp" android:background="@color/divider" />
+
+                <!-- Step 2: Confirmed -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="4dp">
+                    <View android:id="@+id/viewStep2" android:layout_width="28dp" android:layout_height="28dp"
+                        android:background="@drawable/bg_step_inactive" android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvStep2" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="2" android:visibility="gone"/>
+                    <TextView android:id="@+id/tvStep2Label" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Confirmed"
+                        android:textColor="@color/text_secondary" android:textSize="14sp"/>
+                </LinearLayout>
+
+                <!-- Connector line 2→3 -->
+                <View android:layout_width="2dp" android:layout_height="24dp"
+                    android:layout_marginStart="13dp" android:background="@color/divider" />
+
+                <!-- Step 3: Out for Delivery -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="4dp">
+                    <View android:id="@+id/viewStep3" android:layout_width="28dp" android:layout_height="28dp"
+                        android:background="@drawable/bg_step_inactive" android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvStep3" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="3" android:visibility="gone"/>
+                    <TextView android:id="@+id/tvStep3Label" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Out for Delivery"
+                        android:textColor="@color/text_secondary" android:textSize="14sp"/>
+                </LinearLayout>
+
+                <!-- Connector line 3→4 -->
+                <View android:layout_width="2dp" android:layout_height="24dp"
+                    android:layout_marginStart="13dp" android:background="@color/divider" />
+
+                <!-- Step 4: Delivered -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical">
+                    <View android:id="@+id/viewStep4" android:layout_width="28dp" android:layout_height="28dp"
+                        android:background="@drawable/bg_step_inactive" android:layout_marginEnd="12dp"/>
+                    <TextView android:id="@+id/tvStep4" android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" android:text="4" android:visibility="gone"/>
+                    <TextView android:id="@+id/tvStep4Label" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="Delivered"
+                        android:textColor="@color/text_secondary" android:textSize="14sp"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Delivered Celebration (initially hidden) -->
+        <LinearLayout
+            android:id="@+id/layoutDelivered"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎉"
+                android:textSize="56sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Order Delivered!"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_marginTop="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Enjoy your meal! 😋"
+                android:textColor="@color/text_secondary"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

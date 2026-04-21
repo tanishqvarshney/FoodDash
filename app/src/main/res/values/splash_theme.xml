@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        SplashScreen theme — required by the core-splashscreen library.
+        Set as the theme in AndroidManifest for MainActivity.
+        The library automatically transitions to Theme.FoodDash after launch.
+    -->
+    <style name="Theme.FoodDash.Splash" parent="Theme.SplashScreen">
+        <!-- The icon shown centered on the splash background -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+
+        <!-- Background color of the splash screen -->
+        <item name="windowSplashScreenBackground">@color/orange_primary</item>
+
+        <!-- Duration the icon shows (milliseconds) — max 1000ms on Android 12+ -->
+        <item name="windowSplashScreenAnimationDuration">800</item>
+
+        <!-- The theme to apply after the splash screen exits -->
+        <item name="postSplashScreenTheme">@style/Theme.FoodDash</item>
+    </style>
+</resources>
