@@ -93,10 +93,8 @@ class CartFragment : Fragment() {
 
     private fun setupPlaceOrderButton() {
         binding.btnPlaceOrder.setOnClickListener {
-            viewModel.placeOrder()
-            // Navigate to tracking screen after placing order
             findNavController().navigate(
-                CartFragmentDirections.actionCartFragmentToTrackingFragment()
+                com.fooddash.presentation.cart.CartFragmentDirections.actionCartFragmentToCheckoutFragment()
             )
         }
     }

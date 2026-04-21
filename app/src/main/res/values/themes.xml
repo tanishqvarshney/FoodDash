@@ -1,14 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base application theme using Material3 -->
-    <style name="Theme.FoodDash" parent="Theme.Material3.Light.NoActionBar">
+    <!-- ─── Base application theme (Day) ────────────────────────────────── -->
+    <style name="Theme.FoodDash" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Brand colors -->
         <item name="colorPrimary">@color/orange_primary</item>
-        <item name="colorPrimaryVariant">@color/orange_dark</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/orange_light</item>
+        
+        <!-- Background and surface colors -->
+        <item name="android:windowBackground">@color/background</item>
         <item name="colorSurface">@color/white</item>
-        <item name="android:colorBackground">@color/background</item>
-        <item name="android:statusBarColor">@color/white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+
+        <!-- Status Bar & Navigation Bar (Translucent for depth) -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- ─── Splash Screen Theme ────────────────────────────────────────── -->
+    <style name="Theme.FoodDash.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.FoodDash</item>
+    </style>
+
+    <!-- ─── Premium Glassmorphism Card Style ─────────────────────────────── -->
+    <style name="Widget.FoodDash.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardElevation">4dp</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardBackgroundColor">#E6FFFFFF</item> <!-- 90% White for Glass look -->
+        <item name="strokeWidth">1dp</item>
+        <item name="strokeColor">#1A000000</item> <!-- Ultra subtle border -->
+    </style>
+
+    <style name="ShapeAppearance.TopRounded" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
     </style>
 </resources>

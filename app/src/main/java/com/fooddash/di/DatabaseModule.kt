@@ -2,6 +2,8 @@ package com.fooddash.di
 
 import android.content.Context
 import androidx.room.Room
+import com.fooddash.data.local.dao.AddressDao
+import com.fooddash.data.local.dao.AuthDao
 import com.fooddash.data.local.dao.CartDao
 import com.fooddash.data.local.dao.OrderDao
 import com.fooddash.data.local.db.AppDatabase
@@ -31,7 +33,11 @@ object DatabaseModule {
             AppDatabase::class.java,
             AppDatabase.DATABASE_NAME
         )
-        .addMigrations(AppDatabase.MIGRATION_1_2)   // Safe schema upgrade, no data loss
+        .addMigrations(
+            AppDatabase.MIGRATION_1_2, 
+            AppDatabase.MIGRATION_2_3, 
+            AppDatabase.MIGRATION_3_4
+        )
         .build()
     }
 
@@ -47,5 +53,19 @@ object DatabaseModule {
     @Singleton
     fun provideOrderDao(database: AppDatabase): OrderDao {
         return database.orderDao()
+    }
+
+    /** Provides AuthDao for user profile */
+    @Provides
+    @Singleton
+    fun provideAuthDao(database: AppDatabase): AuthDao {
+        return database.authDao()
+    }
+
+    /** Provides AddressDao for delivery addresses */
+    @Provides
+    @Singleton
+    fun provideAddressDao(database: AppDatabase): AddressDao {
+        return database.addressDao()
     }
 }

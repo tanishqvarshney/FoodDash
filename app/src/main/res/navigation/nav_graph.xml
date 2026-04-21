@@ -45,12 +45,42 @@
         android:label="My Cart"
         tools:layout="@layout/fragment_cart">
 
-        <!-- Navigate to Tracking after placing order -->
+        <!-- Navigate to Checkout -->
         <action
-            android:id="@+id/action_cartFragment_to_trackingFragment"
-            app:destination="@id/trackingFragment"
+            android:id="@+id/action_cartFragment_to_checkoutFragment"
+            app:destination="@id/checkoutFragment"
             app:enterAnim="@anim/slide_in_right"
             app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <!-- ─── Checkout Screen ──────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="com.fooddash.presentation.checkout.CheckoutFragment"
+        android:label="Checkout"
+        tools:layout="@layout/fragment_checkout">
+
+        <!-- Navigate to Success -->
+        <action
+            android:id="@+id/action_checkoutFragment_to_successFragment"
+            app:destination="@id/successFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <!-- ─── Success Screen ────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/successFragment"
+        android:name="com.fooddash.presentation.checkout.SuccessFragment"
+        android:label="Success"
+        tools:layout="@layout/fragment_success">
+
+        <!-- Navigate to Tracking -->
+        <action
+            android:id="@+id/action_successFragment_to_trackingFragment"
+            app:destination="@id/trackingFragment"
+            app:popUpTo="@id/nav_graph"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <!-- ─── Order Tracking Screen ────────────────────────────────────────── -->
@@ -60,11 +90,51 @@
         android:label="Track Order"
         tools:layout="@layout/fragment_tracking" />
 
+    <!-- ─── Location Picker Screen ────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/locationPickerFragment"
+        android:name="com.fooddash.presentation.location.LocationPickerFragment"
+        android:label="Select Location"
+        tools:layout="@layout/fragment_location_picker" />
+
     <!-- ─── Order History Screen ─────────────────────────────────────────── -->
     <fragment
         android:id="@+id/orderHistoryFragment"
         android:name="com.fooddash.presentation.history.OrderHistoryFragment"
         android:label="Orders"
         tools:layout="@layout/fragment_order_history" />
+
+    <!-- ─── Profile Screen ────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.fooddash.presentation.profile.ProfileFragment"
+        android:label="My Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <!-- ─── Auth Flow ─────────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.fooddash.presentation.auth.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.fooddash.presentation.auth.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register" />
+
+    <!-- ─── Global Actions ────────────────────────────────────────────────── -->
+    <action
+        android:id="@+id/action_global_homeFragment"
+        app:destination="@id/homeFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
 
 </navigation>

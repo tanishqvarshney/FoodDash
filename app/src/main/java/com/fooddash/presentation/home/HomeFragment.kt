@@ -29,25 +29,38 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!   // Non-null accessor
 
-    // Hilt injects the ViewModel — no manual factory needed
+    // Hilt injects dependencies
     private val viewModel: HomeViewModel by viewModels()
+    @javax.inject.Inject lateinit var authRepository: com.fooddash.domain.repository.AuthRepository
 
     private lateinit var restaurantAdapter: RestaurantAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
+    ): View? {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        
+        checkAuthentication()
+        
         setupRecyclerView()
         setupSearchView()
         setupFilterChips()
         observeViewModel()
         setupSwipeToRefresh()
+    }
+
+    /** Redirect to Login if no active session */
+    private fun checkAuthentication() {
+        collectFlow(authRepository.isLoggedIn()) { isLoggedIn ->
+            if (!isLoggedIn) {
+                findNavController().navigate(R.id.loginFragment)
+            }
+        }
     }
 
     private fun setupRecyclerView() {
@@ -116,26 +129,16 @@ class HomeFragment : Fragment() {
             if (isInitialLoading) {
                 showLoading()
             } else {
-                binding.shimmerLayout.stopShimmer()
-                binding.shimmerLayout.hide()
+                hideLoading()
             }
 
             // Show empty state
-            binding.layoutEmpty.showIf(isListEmpty)
+            binding.layoutEmpty.showIf(isListEmpty && !isInitialLoading)
             binding.rvRestaurants.showIf(!isListEmpty && !isInitialLoading)
 
             // Handle Error
             initialError?.let {
                 showError(it.error.message ?: "Failed to load restaurants")
-            }
-        }
-
-        // Keep local search/filter observation (optional, if using separate stream)
-        collectFlow(viewModel.restaurantsState) { state ->
-            if (state is UiState.Success && viewModel.searchQuery.value.isNotEmpty()) {
-                // If searching, we currently use the non-paged list
-                // (In a real app, search would also be paged)
-                // restaurantAdapter.submitData(PagingData.from(state.data))
             }
         }
     }
@@ -148,28 +151,19 @@ class HomeFragment : Fragment() {
     }
 
     private fun showLoading() {
-        binding.shimmerLayout.show()
-        binding.shimmerLayout.startShimmer()
+        binding.layoutShimmer.root.show()
+        binding.layoutShimmer.shimmerViewContainer.startShimmer()
         binding.rvRestaurants.hide()
         binding.layoutError.hide()
     }
 
-    private fun showRestaurants(restaurants: List<Restaurant>) {
-        binding.shimmerLayout.stopShimmer()
-        binding.shimmerLayout.hide()
-        binding.rvRestaurants.show()
-        binding.layoutError.hide()
-
-        restaurantAdapter.submitList(restaurants)
-
-        // Show/hide empty state
-        binding.layoutEmpty.showIf(restaurants.isEmpty())
-        binding.rvRestaurants.showIf(restaurants.isNotEmpty())
+    private fun hideLoading() {
+        binding.layoutShimmer.shimmerViewContainer.stopShimmer()
+        binding.layoutShimmer.root.hide()
     }
 
     private fun showError(message: String) {
-        binding.shimmerLayout.stopShimmer()
-        binding.shimmerLayout.hide()
+        hideLoading()
         binding.rvRestaurants.hide()
         binding.layoutError.show()
         binding.tvErrorMessage.text = message

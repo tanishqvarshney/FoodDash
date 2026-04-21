@@ -11,5 +11,7 @@ data class Order(
     val totalAmount: Int,        // Grand total in ₹
     val itemCount: Int,          // Total number of items
     val orderedAt: Long,         // Unix timestamp millis
+    val deliveryAddress: String, // New for v4
+    val paymentMethod: String,   // New for v4
     val status: String = "Delivered"
 )

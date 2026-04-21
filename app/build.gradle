@@ -5,6 +5,8 @@ plugins {
     id 'kotlin-kapt'
     id 'androidx.navigation.safeargs.kotlin'
     id 'kotlin-parcelize'
+    id 'com.google.android.libraries.mapsplatform.secrets-gradle-plugin'
+    id "org.jlleitschuh.gradle.ktlint"
 }
 
 android {
@@ -58,6 +60,9 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 
+    // ─── DataStore — Secure Session Persistence ─────────────────────────────────
+    implementation 'androidx.datastore:datastore-preferences:1.1.1'
+
     // ─── Jetpack Navigation ──────────────────────────────────────────────────────
     implementation 'androidx.navigation:navigation-fragment-ktx:2.7.7'
     implementation 'androidx.navigation:navigation-ui-ktx:2.7.7'
@@ -96,8 +101,15 @@ dependencies {
     // ─── Shimmer — Loading skeleton UI ───────────────────────────────────────────
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
 
+    // ─── Lottie — High-fidelity animations ───────────────────────────────────────
+    implementation 'com.airbnb.android:lottie:6.4.0'
+
     // ─── SplashScreen — Android 12+ styled splash ─────────────────────────────────
     implementation 'androidx.core:core-splashscreen:1.0.1'
+
+    // ─── Google Maps & Location — Geospatial features ───────────────────────────
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
+    implementation 'com.google.android.gms:play-services-location:21.2.0'
 
     // ─── Testing ─────────────────────────────────────────────────────────────────
     testImplementation 'junit:junit:4.13.2'

@@ -12,41 +12,37 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- 🗺️ Map Placeholder (mock delivery illustration) -->
+        <!-- 🗺️ Live Map Tracking -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="250dp"
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="4dp">
 
-            <LinearLayout
+            <com.google.android.gms.maps.MapView
+                android:id="@+id/mapView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:background="@color/map_placeholder_bg">
+                android:layout_height="match_parent" />
 
-                <TextView
-                    android:id="@+id/tvMapPlaceholder"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="🛵 Tracking your order..."
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/text_primary" />
-
+            <!-- Floating ETA Overlay -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:layout_gravity="top|end"
+                app:cardCornerRadius="8dp"
+                app:cardBackgroundColor="@color/white"
+                app:contentPadding="8dp">
                 <TextView
                     android:id="@+id/tvEta"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:text="30 min away"
                     android:textColor="@color/orange_primary"
-                    android:textSize="16sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
-
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </com.google.android.material.card.MaterialCardView>
 

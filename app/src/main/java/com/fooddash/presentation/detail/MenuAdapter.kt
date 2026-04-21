@@ -44,8 +44,23 @@ class MenuAdapter(
                 else com.fooddash.R.drawable.ic_non_veg
             )
 
-            // Add to Cart button
-            btnAddToCart.setOnClickListener { onAddToCart(item) }
+            // Add to Cart button with micro-animation and haptics
+            btnAddToCart.setOnClickListener {
+                // 1. Trigger haptic feedback
+                it.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+
+                // 2. Perform bounce animation
+                it.animate()
+                    .scaleX(1.1f)
+                    .scaleY(1.1f)
+                    .setDuration(100)
+                    .withEndAction {
+                        it.animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+                    }
+                    .start()
+
+                onAddToCart(item)
+            }
         }
     }
 
